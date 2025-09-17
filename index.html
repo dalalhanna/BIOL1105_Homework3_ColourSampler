@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Red–Blue Sampler (Minimal)</title>
+  <style>
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial; margin: 20px; }
+    h1 { margin: 0 0 6px; font-size: 20px; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 800px){ .row { grid-template-columns: 1fr; } }
+    .panel { border: 1px solid #ddd; border-radius: 10px; padding: 12px; }
+    .title { font-weight: 700; margin-bottom: 8px; }
+    .cloud { border: 1px dashed #bbb; border-radius: 8px; padding: 8px; }
+    .grid { display: grid; grid-template-columns: repeat(20, 14px); grid-auto-rows: 14px; gap: 4px; }
+    .dot { width: 14px; height: 14px; border-radius: 50%; }
+    .red { background: #e11d48; }
+    .blue { background: #2563eb; }
+    .controls { display: flex; align-items: center; gap: 10px; margin: 12px 0; }
+    .badge { background: #f3f4f6; border-radius: 999px; padding: 4px 8px; margin-right: 6px; }
+    .bars { display: flex; align-items: flex-end; gap: 12px; height: 80px; margin-top: 8px; }
+    .bar { width: 80px; border: 1px solid #ddd; border-radius: 6px; background: #fafafa; display: flex; align-items: flex-end; justify-content: center; }
+    .bar > div { width: 100%; border-radius: 6px 6px 2px 2px; }
+    .foot { color: #666; font-size: 12px; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <h1>Sampling a Categorical Variable (Red vs Blue)</h1>
+  <div class="controls">
+    <label>Sample size: <strong id="nVal">30</strong></label>
+    <input id="n" type="range" min="1" max="200" step="1" value="30" />
+    <button id="drawBtn">Draw sample</button>
+    <button id="resetBtn">Reset</button>
+  </div>
+
+  <div class="row">
+    <section class="panel">
+      <div class="title">Population (hidden truth: 50% red, 50% blue)</div>
+      <div class="cloud"><div id="population" class="grid"></div></div>
+    </section>
+    <section class="panel">
+      <div class="title">Your Sample</div>
+      <div class="cloud"><div id="sample" class="grid"></div></div>
+      <div style="margin-top:8px;">
+        <span class="badge">Red in sample: <strong id="redCount">—</strong></span>
+        <span class="badge">Blue in sample: <strong id="blueCount">—</strong></span>
+        <span class="badge">π̂ (prop. red): <strong id="phat">—</strong></span>
+      </div>
+      <div class="bars">
+        <div class="bar"><div id="redBar" style="height:0;background:#e11d48;"></div></div>
+        <div class="bar"><div id="blueBar" style="height:0;background:#2563eb;"></div></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="foot">This version is intentionally minimal (plain JavaScript). Works on GitHub Pages or any static host.</div>
+
+  <script src="script.js"></script>
+</body>
+</html>
